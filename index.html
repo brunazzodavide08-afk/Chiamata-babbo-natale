@@ -5,455 +5,156 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chiama Babbo Natale</title>
   <style>
-    body {
-      font-family: system-ui, -apple-system, sans-serif;
-      background: #0f172a;
-      color: #f8fafc;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      min-height: 100vh;
-      margin: 0;
-      padding: 16px;
-    }
-    .card {
-      background: #1e293b;
-      padding: 24px;
-      border-radius: 16px;
-      width: 100%;
-      max-width: 400px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
-    }
-    h2, h3 {
-      margin-top: 0;
-    }
-    .subtitle {
-      font-size: 13px;
-      color: #94a3b8;
-      margin-bottom: 16px;
-    }
-    label {
-      display: block;
-      margin-top: 12px;
-      font-size: 14px;
-      color: #cbd5e1;
-    }
-    input, select, button {
-      width: 100%;
-      margin-top: 6px;
-      padding: 12px;
-      border-radius: 8px;
-      border: none;
-      font-size: 16px;
-      box-sizing: border-box;
-    }
-    input, select {
-      background: #334155;
-      color: #fff;
-    }
-    .plan-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 8px;
-    }
-    .plan-option {
-      background: #334155;
-      border: 2px solid transparent;
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .plan-option.selected {
-      border-color: #ef4444;
-      background: #3f2832;
-    }
-    .plan-title {
-      font-weight: bold;
-      font-size: 15px;
-      display: block;
-    }
-    .plan-price {
-      font-size: 18px;
-      font-weight: 800;
-      color: #4ade80;
-      margin-top: 4px;
-      display: block;
-    }
-    button.primary-btn {
-      margin-top: 20px;
-      background: #dc2626;
-      color: #fff;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .call-screen {
-      display: none;
-      text-align: center;
-    }
-    .avatar {
-      font-size: 64px;
-      margin: 12px 0;
-    }
-    .video-box {
-      display: none;
-      position: relative;
-      background: #020617;
-      border-radius: 12px;
-      height: 220px;
-      margin: 12px 0;
-      overflow: hidden;
-      align-items: center;
-      justify-content: center;
-      flex-direction: column;
-    }
-    #self-camera {
-      position: absolute;
-      bottom: 10px;
-      right: 10px;
-      width: 80px;
-      height: 110px;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid #fff;
-      background: #1e293b;
-    }
-    .answer-btn {
-      background: #16a34a;
-      color: #fff;
-      font-weight: bold;
-      margin-top: 16px;
-      cursor: pointer;
-    }
-    .talk-btn {
-      display: none;
-      background: #2563eb;
-      color: #fff;
-      font-weight: bold;
-      margin-top: 12px;
-      cursor: pointer;
-    }
-    .talk-btn.listening {
-      background: #f59e0b;
-      color: #0f172a;
-    }
-    .hangup-btn {
-      background: #475569;
-      color: #fff;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-    .transcript-box {
-      display: none;
-      background: #0f172a;
-      border-radius: 10px;
-      padding: 10px;
-      margin-top: 12px;
-      font-size: 13px;
-      text-align: left;
-      color: #e2e8f0;
-      min-height: 44px;
-    }
-    .voice-note {
-      font-size: 12px;
-      color: #94a3b8;
-      margin-top: 12px;
-    }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 12px; }
+    .card { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 390px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
+    label { display: block; margin-top: 10px; font-size: 13px; color: #cbd5e1; }
+    input, select, button { width: 100%; margin-top: 5px; padding: 11px; border-radius: 8px; border: none; font-size: 15px; box-sizing: border-box; }
+    input, select { background: #334155; color: #fff; }
+    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
+    .plan-option { background: #334155; border: 2px solid transparent; border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
+    .plan-option.selected { border-color: #ef4444; background: #3f2832; }
+    .plan-price { font-weight: 800; color: #4ade80; display: block; margin-top: 2px; }
+    .primary-btn { margin-top: 16px; background: #dc2626; color: #fff; font-weight: bold; cursor: pointer; }
+    .call-screen { display: none; text-align: center; }
+    .video-box { display: none; position: relative; background: radial-gradient(circle at top, #1e3a8a, #090d16); border-radius: 14px; height: 230px; margin: 10px 0; overflow: hidden; align-items: center; justify-content: center; border: 2px solid #334155; }
+    .live-badge { position: absolute; top: 8px; left: 8px; background: #dc2626; font-size: 10px; font-weight: bold; padding: 2px 7px; border-radius: 99px; }
+    .santa-svg { width: 150px; height: 150px; }
+    .santa-speaking .santa-svg { animation: bob 0.5s infinite alternate; }
+    .santa-speaking #mouth { animation: talk 0.2s infinite alternate; transform-origin: 100px 128px; }
+    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
+    @keyframes talk { from { transform: scaleY(0.3); } to { transform: scaleY(1.3); } }
+    #self-camera { position: absolute; bottom: 8px; right: 8px; width: 70px; height: 95px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; background: #0f172a; }
+    .answer-btn { background: #16a34a; color: #fff; font-weight: bold; margin-top: 12px; cursor: pointer; }
+    .talk-btn { background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
+    .talk-btn.listening { background: #f59e0b; color: #0f172a; }
+    .row { display: flex; gap: 6px; margin-top: 8px; }
+    .row input { margin: 0; }
+    .row button { margin: 0; width: auto; background: #0ea5e9; color: #fff; font-weight: bold; padding: 0 14px; }
+    .hangup-btn { background: #475569; color: #fff; margin-top: 10px; cursor: pointer; }
+    .box { display: none; background: #0f172a; border-radius: 10px; padding: 10px; margin-top: 10px; font-size: 13px; text-align: left; }
   </style>
 </head>
 <body>
-  <!-- SCHERMATA CONFIGURAZIONE GENITORI -->
-  <div class="card" id="setup-screen">
-    <h2>🎅 Chiama Babbo Natale</h2>
-    <p class="subtitle">Area Genitori: personalizza l'esperienza prima di passare il telefono al bambino.</p>
-    
-    <form id="santa-form">
-      <label for="nome">Nome del bambino</label>
-      <input id="nome" type="text" required placeholder="Es. Marco" />
-
-      <label for="eta">Età</label>
-      <input id="eta" type="number" min="1" max="15" required placeholder="Es. 6" />
-
-      <label for="lingua">Lingua</label>
+  <div class="card" id="setup">
+    <h2 style="margin:0">🎅 Chiama Babbo Natale</h2>
+    <form id="form">
+      <label>Nome del bambino</label><input id="nome" required placeholder="Es. Marco" />
+      <label>Età</label><input id="eta" type="number" min="1" max="15" required placeholder="Es. 6" />
+      <label>Lingua</label>
       <select id="lingua">
-        <option value="it-IT">Italiano</option>
-        <option value="en-US">Inglese</option>
-        <option value="es-ES">Spagnolo</option>
-        <option value="fr-FR">Francese</option>
+        <option value="it-IT">Italiano</option><option value="en-US">Inglese</option>
+        <option value="es-ES">Spagnolo</option><option value="fr-FR">Francese</option>
       </select>
-
-      <label>Scegli il tipo di esperienza</label>
+      <label>Scegli esperienza</label>
       <div class="plan-grid">
-        <div class="plan-option selected" data-type="audio" data-price="4,99 €">
-          <span class="plan-title">📞 Chiamata</span>
-          <span class="plan-price">4,99 €</span>
-        </div>
-        <div class="plan-option" data-type="video" data-price="9,99 €">
-          <span class="plan-title">📹 Videochiamata</span>
-          <span class="plan-price">9,99 €</span>
-        </div>
+        <div class="plan-option selected" data-type="audio" data-price="4,99 €">📞 Chiamata<span class="plan-price">4,99 €</span></div>
+        <div class="plan-option" data-type="video" data-price="9,99 €">📹 Video<span class="plan-price">9,99 €</span></div>
       </div>
-
-      <button type="submit" class="primary-btn" id="submit-btn">Procedi (4,99 €)</button>
+      <button type="submit" class="primary-btn" id="sub-btn">Procedi (4,99 €)</button>
     </form>
   </div>
 
-  <!-- SCHERMATA CHIAMATA / VIDEOCHIAMATA -->
-  <div class="card call-screen" id="call-screen">
-    <p id="call-status">Chiamata in arrivo dal Polo Nord...</p>
-    
-    <div id="audio-avatar" class="avatar">🎅</div>
-    
-    <div id="video-box" class="video-box">
-      <div style="font-size: 72px;">🎅</div>
-      <span style="font-size: 12px; color: #cbd5e1;">Diretta dal Polo Nord</span>
-      <video id="self-camera" autoplay muted playsinline></video>
+  <div class="card call-screen" id="call">
+    <p id="status">Chiamata in arrivo dal Polo Nord...</p>
+    <div id="avatar" style="font-size:60px;margin:10px 0">🎅</div>
+    <div id="vbox" class="video-box">
+      <span class="live-badge">● LIVE POLO NORD</span>
+      <svg class="santa-svg" viewBox="0 0 200 200">
+        <path d="M55 75 Q100 10 155 75 Z" fill="#dc2626"/><circle cx="158" cy="72" r="12" fill="#fff"/>
+        <circle cx="100" cy="105" r="42" fill="#fed7aa"/><rect x="52" y="65" width="96" height="16" rx="8" fill="#fff"/>
+        <circle cx="85" cy="96" r="4" fill="#1e293b"/><circle cx="115" cy="96" r="4" fill="#1e293b"/>
+        <path d="M56 108 Q55 175 100 180 Q145 175 144 108 Q100 125 56 108 Z" fill="#fff"/>
+        <circle cx="100" cy="107" r="7" fill="#fb923c"/><ellipse id="mouth" cx="100" cy="128" rx="10" ry="7" fill="#7f1d1d"/>
+        <path d="M72 117 Q100 112 128 117 Q100 126 72 117 Z" fill="#f1f5f9"/>
+      </svg>
+      <video id="cam" autoplay muted playsinline></video>
     </div>
-
-    <h3>Babbo Natale</h3>
-    <button class="answer-btn" id="answer-btn">Rispondi</button>
-    <button class="talk-btn" id="talk-btn">🎤 Tocca per parlare con Babbo Natale</button>
-    <div class="transcript-box" id="transcript-box"></div>
-    <button class="hangup-btn" id="hangup-btn">Chiudi</button>
-    <p class="voice-note" id="voice-debug"></p>
+    <h3 style="margin:6px 0">Babbo Natale</h3>
+    <button class="answer-btn" id="ans">Rispondi</button>
+    <div id="ask-area" style="display:none;margin-top:10px">
+      <button class="talk-btn" id="mic">🎤 Parla con Babbo Natale</button>
+      <div class="row"><input id="q-in" placeholder="Oppure scrivi domanda..." /><button id="q-send" type="button">Invia</button></div>
+    </div>
+    <div class="box" id="log"></div>
+    <button class="hangup-btn" id="end">Chiudi</button>
   </div>
 
   <script>
-    // INSERISCI QUI L'URL DEL TUO SERVER / CLOUDFLARE WORKER AI QUANDO LO CREERAI
-    const AI_ENDPOINT_URL = ""; 
+    let tipo = "audio", dati = null, stream = null, rec = null;
+    const $ = id => document.getElementById(id);
 
-    const setupScreen = document.getElementById("setup-screen");
-    const callScreen = document.getElementById("call-screen");
-    const form = document.getElementById("santa-form");
-    const planOptions = document.querySelectorAll(".plan-option");
-    const submitBtn = document.getElementById("submit-btn");
-    const videoBox = document.getElementById("video-box");
-    const audioAvatar = document.getElementById("audio-avatar");
-    const selfCamera = document.getElementById("self-camera");
-    const answerBtn = document.getElementById("answer-btn");
-    const talkBtn = document.getElementById("talk-btn");
-    const transcriptBox = document.getElementById("transcript-box");
-    const voiceDebug = document.getElementById("voice-debug");
-
-    let tipoScelto = "audio";
-    let datiBambino = null;
-    let cameraStream = null;
-    let vociDisponibili = [];
-    let riconoscimento = null;
-
-    function caricaVoci() {
-      vociDisponibili = window.speechSynthesis.getVoices();
-    }
-    caricaVoci();
-    if (window.speechSynthesis.onvoiceschanged !== undefined) {
-      window.speechSynthesis.onvoiceschanged = caricaVoci;
-    }
-
-    function trovaVoceBabboNatale(lingua) {
-      const vociLingua = vociDisponibili.filter(v => v.lang.toLowerCase().startsWith(lingua.slice(0, 2).toLowerCase()));
-      if (vociLingua.length === 0) return null;
-
-      const nomiMaschili = ["luca", "cosimo", "giorgio", "diego", "male", "david", "mark", "daniel", "jorge", "pablo", "thomas", "henri"];
-      const voceMaschile = vociLingua.find(v =>
-        nomiMaschili.some(nome => v.name.toLowerCase().includes(nome))
-      );
-      return voceMaschile || vociLingua[0];
-    }
-
-    function parlaBabboNatale(testo, alTermine) {
-      window.speechSynthesis.cancel();
-      const voce = new SpeechSynthesisUtterance(testo);
-      const voceSelezionata = trovaVoceBabboNatale(datiBambino.lingua);
-      
-      if (voceSelezionata) {
-        voce.voice = voceSelezionata;
-        voiceDebug.textContent = `Voce attiva: ${voceSelezionata.name}`;
-      }
-      
-      voce.lang = datiBambino.lingua;
-      voce.pitch = 0.65;
-      voce.rate = 0.88;
-      if (alTermine) voce.onend = alTermine;
-      window.speechSynthesis.speak(voce);
-    }
-
-    function suonaCampanellini() {
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AudioCtx();
-        const note = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
-        const tempi = [0, 0.22, 0.44, 0.8, 1.02, 1.24, 1.6, 1.82, 2.04, 2.26, 2.48];
-        
-        note.forEach((freq, i) => {
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = "sine";
-          osc.frequency.setValueAtTime(freq, ctx.currentTime + tempi[i]);
-          gain.gain.setValueAtTime(0.08, ctx.currentTime + tempi[i]);
-          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + tempi[i] + 0.25);
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(ctx.currentTime + tempi[i]);
-          osc.stop(ctx.currentTime + tempi[i] + 0.26);
-        });
-      } catch (e) {}
-    }
-
-    // Risposta AI (collega un endpoint reale o usa risposte magiche di riserva)
-    async function ottieniRispostaBabboNatale(domandaBambino) {
-      if (AI_ENDPOINT_URL) {
-        try {
-          const res = await fetch(AI_ENDPOINT_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              nome: datiBambino.nome,
-              eta: datiBambino.eta,
-              lingua: datiBambino.lingua,
-              messaggio: domandaBambino
-            })
-          });
-          const data = await res.json();
-          if (data.risposta) return data.risposta;
-        } catch (err) {
-          console.error("Errore connessione AI:", err);
-        }
-      }
-
-      // Risposte intelligenti locali di fallback (finché non colleghi l'API AI)
-      const q = domandaBambino.toLowerCase();
-      if (q.includes("regal") || q.includes("gioc") || q.includes("vorrei")) {
-        return `Oh oh oh! Ho sentito bene ${datiBambino.nome}! Gli elfi hanno già preso nota nel grande libro magico del Polo Nord. Continua a fare il bravo!`;
-      }
-      if (q.includes("renn") || q.includes("rudolph")) {
-        return `Rudolph e le altre renne stanno proprio mangiando le carote magiche per prepararsi al viaggio! Oh oh oh!`;
-      }
-      if (q.includes("elf")) {
-        return `Gli elfi stanno lavorando senza sosta nel laboratorio dei giocattoli, ma ti mandano un grande saluto!`;
-      }
-      return `Oh oh oh! Che bella domanda ${datiBambino.nome}! Qui al Polo Nord nevica forte, ma io e gli elfi stiamo preparando tutto per te!`;
-    }
-
-    planOptions.forEach(option => {
-      option.addEventListener("click", () => {
-        planOptions.forEach(o => o.classList.remove("selected"));
-        option.classList.add("selected");
-        tipoScelto = option.dataset.type;
-        submitBtn.textContent = `Procedi (${option.dataset.price})`;
-      });
+    document.querySelectorAll(".plan-option").forEach(el => el.onclick = () => {
+      document.querySelectorAll(".plan-option").forEach(o => o.classList.remove("selected"));
+      el.classList.add("selected"); tipo = el.dataset.type;
+      $("sub-btn").textContent = `Procedi (${el.dataset.price})`;
     });
 
-    const frasiIniziali = {
-      "it-IT": (n, e) => `Oh! Oh! Oh! Buon Natale ${n}! Qui è Babbo Natale dal Polo Nord! So che hai ${e} anni. Raccontami, cosa vorresti chiedermi?`,
-      "en-US": (n, e) => `Ho! Ho! Ho! Merry Christmas ${n}! This is Santa Claus from the North Pole! I know you are ${e} years old. Tell me, what would you like to ask me?`,
-      "es-ES": (n, e) => `¡Jo! ¡Jo! ¡Jo! ¡Feliz Navidad ${n}! ¡Te llama Papá Noel desde el Polo Norte! Sé que tienes ${e} años. Dime, ¿qué quieres preguntarme?`,
-      "fr-FR": (n, e) => `Ho ! Ho ! Ho ! Joyeux Noël ${n} ! C'est le Père Noël du Pôle Nord ! Je sais que tu as ${e} ans. Dis-moi, que veux-tu me demander ?`
+    function parla(txt) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      const v = speechSynthesis.getVoices().find(x => x.lang.startsWith(dati.lingua.slice(0,2)) && /luca|cosimo|giorgio|diego|male|david|mark|daniel/i.test(x.name));
+      if (v) u.voice = v;
+      u.lang = dati.lingua; u.pitch = 0.65; u.rate = 0.88;
+      u.onstart = () => $("vbox").classList.add("santa-speaking");
+      u.onend = u.onerror = () => $("vbox").classList.remove("santa-speaking");
+      speechSynthesis.speak(u);
+    }
+
+    function rispondiA(domanda) {
+      if (!domanda.trim()) return;
+      const q = domanda.toLowerCase();
+      let r = `Oh oh oh! Che bella domanda ${dati.nome}! Qui al Polo Nord io e gli elfi abbiamo visto che sei stato bravissimo!`;
+      if (/regal|gioc|vorrei|porti|bici|lego|bambol/.test(q)) r = `Oh oh oh! Ho sentito bene ${dati.nome}! Gli elfi hanno già scritto tutto nel libro magico del Polo Nord!`;
+      else if (/renn|rudolph|slitta/.test(q)) r = `Rudolph e le renne stanno mangiando carote magiche per volare velocissime la notte di Natale! Oh oh oh!`;
+      else if (/elf|polo|neve/.test(q)) r = `Qui al Polo Nord c'è tanta neve e gli elfi cantano mentre preparano i pacchetti!`;
+      $("log").style.display = "block";
+      $("log").innerHTML = `<b>👧 ${dati.nome}:</b> ${domanda}<br><b>🎅 Babbo Natale:</b> ${r}`;
+      parla(r);
+    }
+
+    $("form").onsubmit = e => {
+      e.preventDefault();
+      dati = { nome: $("nome").value.trim(), eta: $("eta").value, lingua: $("lingua").value, tipo };
+      $("avatar").style.display = tipo === "video" ? "none" : "block";
+      $("vbox").style.display = tipo === "video" ? "flex" : "none";
+      $("ans").style.display = "block"; $("ask-area").style.display = "none"; $("log").style.display = "none";
+      $("setup").style.display = "none"; $("call").style.display = "block";
     };
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      datiBambino = {
-        nome: document.getElementById("nome").value.trim(),
-        eta: document.getElementById("eta").value.trim(),
-        lingua: document.getElementById("lingua").value,
-        tipo: tipoScelto
-      };
-
-      if (datiBambino.tipo === "video") {
-        document.getElementById("call-status").textContent = "Videochiamata in arrivo dal Polo Nord...";
-        audioAvatar.style.display = "none";
-        videoBox.style.display = "flex";
-      } else {
-        document.getElementById("call-status").textContent = "Chiamata in arrivo dal Polo Nord...";
-        audioAvatar.style.display = "block";
-        videoBox.style.display = "none";
+    $("ans").onclick = async () => {
+      $("ans").style.display = "none"; $("ask-area").style.display = "block"; $("status").textContent = "In chiamata...";
+      if (dati.tipo === "video" && navigator.mediaDevices) {
+        try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } }); $("cam").srcObject = stream; } catch {}
       }
-
-      answerBtn.style.display = "block";
-      talkBtn.style.display = "none";
-      transcriptBox.style.display = "none";
-      transcriptBox.innerHTML = "";
-
-      setupScreen.style.display = "none";
-      callScreen.style.display = "block";
-    });
-
-    answerBtn.addEventListener("click", async () => {
-      if (!datiBambino) return;
-
-      answerBtn.style.display = "none";
-      document.getElementById("call-status").textContent = "In chiamata con Babbo Natale...";
-
-      if (datiBambino.tipo === "video" && navigator.mediaDevices) {
-        try {
-          cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
-          selfCamera.srcObject = cameraStream;
-        } catch (err) {
-          console.log("Fotocamera non disponibile.");
-        }
-      }
-
-      suonaCampanellini();
-
-      const testo = frasiIniziali[datiBambino.lingua](datiBambino.nome, datiBambino.eta);
-      setTimeout(() => {
-        parlaBabboNatale(testo, () => {
-          talkBtn.style.display = "block";
-          transcriptBox.style.display = "block";
-          transcriptBox.innerHTML = `<strong>🎅 Babbo Natale:</strong> ${testo}`;
-        });
-      }, 600);
-    });
-
-    // Gestione microfono per ascoltare le domande del bambino
-    talkBtn.addEventListener("click", () => {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        transcriptBox.style.display = "block";
-        transcriptBox.innerHTML = "<em>Il browser di questo dispositivo non supporta il microfono vocale. Prova con Chrome o Safari aggiornato!</em>";
-        return;
-      }
-
-      riconoscimento = new SpeechRecognition();
-      riconoscimento.lang = datiBambino.lingua;
-      riconoscimento.interimResults = false;
-
-      talkBtn.classList.add("listening");
-      talkBtn.textContent = "👂 Babbo Natale ti sta ascoltando...";
-
-      riconoscimento.onresult = async (event) => {
-        const fraseBambino = event.results[0][0].transcript;
-        transcriptBox.innerHTML = `<strong>👧 ${datiBambino.nome}:</strong> "${fraseBambino}"<br><em>Babbo Natale sta pensando...</em>`;
-        
-        const risposta = await ottieniRispostaBabboNatale(fraseBambino);
-        transcriptBox.innerHTML = `<strong>👧 ${datiBambino.nome}:</strong> "${fraseBambino}"<br><strong>🎅 Babbo Natale:</strong> ${risposta}`;
-        parlaBabboNatale(risposta);
+      const saluti = {
+        "it-IT": `Oh oh oh! Buon Natale ${dati.nome}! So che hai ${dati.eta} anni! Cosa vorresti chiedermi?`,
+        "en-US": `Ho ho ho! Merry Christmas ${dati.nome}! I know you are ${dati.eta} years old! What would you like to ask?`,
+        "es-ES": `¡Jo jo jo! ¡Feliz Navidad ${dati.nome}! ¡Sé que tienes ${dati.eta} años! ¿Qué quieres preguntarme?`,
+        "fr-FR": `Ho ho ho ! Joyeux Noël ${dati.nome} ! Je sais que tu as ${dati.eta} ans ! Que veux-tu me demander ?`
       };
+      const msg = saluti[dati.lingua];
+      $("log").style.display = "block"; $("log").innerHTML = `<b>🎅 Babbo Natale:</b> ${msg}`;
+      parla(msg);
+    };
 
-      riconoscimento.onerror = () => {
-        transcriptBox.innerHTML = `<em>Non ho sentito bene, riprova a toccare il pulsante blu!</em>`;
-      };
+    $("mic").onclick = () => {
+      speechSynthesis.cancel(); $("vbox").classList.remove("santa-speaking");
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) { $("log").style.display = "block"; $("log").innerHTML = "<i>Usa la casella qui sotto per scrivere la domanda!</i>"; return; }
+      rec = new SR(); rec.lang = dati.lingua;
+      $("mic").classList.add("listening"); $("mic").textContent = "👂 Parla ora...";
+      rec.onresult = e => rispondiA(e.results[0][0].transcript);
+      rec.onend = () => { $("mic").classList.remove("listening"); $("mic").textContent = "🎤 Parla con Babbo Natale"; };
+      rec.start();
+    };
 
-      riconoscimento.onend = () => {
-        talkBtn.classList.remove("listening");
-        talkBtn.textContent = "🎤 Tocca per parlare con Babbo Natale";
-      };
-
-      riconoscimento.start();
-    });
-
-    document.getElementById("hangup-btn").addEventListener("click", () => {
-      window.speechSynthesis.cancel();
-      if (riconoscimento) riconoscimento.stop();
-      if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
-        cameraStream = null;
-      }
-      callScreen.style.display = "none";
-      setupScreen.style.display = "block";
-    });
+    $("q-send").onclick = () => { rispondiA($("q-in").value); $("q-in").value = ""; };
+    $("end").onclick = () => {
+      speechSynthesis.cancel(); $("vbox").classList.remove("santa-speaking");
+      if (rec) rec.stop();
+      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+      $("call").style.display = "none"; $("setup").style.display = "block";
+    };
   </script>
 </body>
 </html>

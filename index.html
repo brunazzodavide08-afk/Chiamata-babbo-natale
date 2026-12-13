@@ -106,13 +106,20 @@
     function rispondiA(domanda) {
       $("santa-audio").pause();
       const q = domanda.toLowerCase();
+      const desiderio = domanda.replace(/^(ehi |ciao |babbo natale,? |per natale |vorrei |voglio |mi piacerebbe )+/i, "").trim();
       const pick = arr => arr[Math.floor(Math.random() * arr.length)];
       let r;
-      if (/regal|gioc|bici|lego|bambol|ps5|nintendo|treno|letterin/.test(q)) {
+      if (/come stai|come va|tutto bene|stai bene/.test(q)) {
         r = pick([
-          `Oh oh oh! Ho letto la tua letterina ${dati.nome}! Gli elfi stanno preparando una sorpresa speciale per te!`,
-          `Che bel desiderio ${dati.nome}! L'ho segnato vicino al mio sacco magico qui al Polo Nord!`,
-          `Oh oh oh! Non posso svelarti tutto o non sarebbe più una sorpresa, ma i miei elfi ci stanno lavorando!`
+          `Oh oh oh! Io sto benissimo ${dati.nome}, grazie per avermelo chiesto! Qui al Polo Nord c'è tanta allegria!`,
+          `Sto una meraviglia ${dati.nome}! Il freddo frizzante del Polo Nord mi tiene sempre bello carico e pieno di energia!`
+        ]);
+      } else if (/per natale voglio|vorrei|mi piacerebbe|regal|gioc|bici|lego|bambol|ps5|nintendo|treno|letterin/.test(q)) {
+        const citazione = desiderio ? `"${desiderio}"` : "questo desiderio";
+        r = pick([
+          `Oh oh oh! Hai detto ${citazione}? Ho annotato tutto nel mio Grande Libro qui al Polo Nord ${dati.nome}!`,
+          `Che bel pensiero ${dati.nome}! ${desiderio ? `Ho segnato ${citazione} vicino al mio sacco magico, e gli elfi ci daranno un'occhiata!` : "Gli elfi stanno già lavorando a tante sorprese!"}`,
+          `Oh oh oh! ${desiderio ? `${citazione} è un'idea fantastica ${dati.nome}!` : `Che bel desiderio ${dati.nome}!`} Ricorda però che la sorpresa più bella è la magia del Natale!`
         ]);
       } else if (/renn|rudolph|slitt|volar/.test(q)) {
         r = pick([

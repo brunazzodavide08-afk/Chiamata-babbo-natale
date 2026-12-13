@@ -5,87 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Chiama Babbo Natale</title>
   <style>
-    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 12px; }
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 12px; box-sizing: border-box; }
     .card { background: #1e293b; padding: 20px; border-radius: 16px; width: 100%; max-width: 390px; box-shadow: 0 12px 30px rgba(0,0,0,0.4); }
     label { display: block; margin-top: 10px; font-size: 13px; color: #cbd5e1; }
-    input, select, button { width: 100%; margin-top: 5px; padding: 11px; border-radius: 8px; border: none; font-size: 15px; box-sizing: border-box; }
+    input, select, button { width: 100%; margin-top: 5px; padding: 10px; border-radius: 8px; border: none; font-size: 15px; box-sizing: border-box; }
     input, select { background: #334155; color: #fff; }
-    .plan-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 6px; }
-    .plan-option { background: #334155; border: 2px solid transparent; border-radius: 10px; padding: 10px; text-align: center; cursor: pointer; }
-    .plan-option.selected { border-color: #ef4444; background: #3f2832; }
-    .plan-price { font-weight: 800; color: #4ade80; display: block; margin-top: 2px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+    .plan-option { background: #334155; border: 2px solid transparent; border-radius: 10px; padding: 10px 4px; text-align: center; cursor: pointer; font-size: 12px; }
+    .plan-option.selected { border-color: #ef4444; background: #451a1a; }
+    .plan-price { display: block; font-size: 15px; font-weight: bold; color: #fbbf24; margin-top: 4px; }
     .primary-btn { margin-top: 16px; background: #dc2626; color: #fff; font-weight: bold; cursor: pointer; }
     .call-screen { display: none; text-align: center; }
-    .video-box { display: none; position: relative; background: radial-gradient(circle at top, #1e3a8a, #090d16); border-radius: 14px; height: 230px; margin: 10px 0; overflow: hidden; align-items: center; justify-content: center; border: 2px solid #334155; }
-    .live-badge { position: absolute; top: 8px; left: 8px; background: #dc2626; font-size: 10px; font-weight: bold; padding: 2px 7px; border-radius: 99px; }
-    .santa-svg { width: 150px; height: 150px; }
-    .santa-speaking .santa-svg { animation: bob 0.5s infinite alternate; }
-    .santa-speaking #mouth { animation: talk 0.2s infinite alternate; transform-origin: 100px 128px; }
-    @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-4px); } }
-    @keyframes talk { from { transform: scaleY(0.3); } to { transform: scaleY(1.3); } }
-    #self-camera { position: absolute; bottom: 8px; right: 8px; width: 70px; height: 95px; object-fit: cover; border-radius: 8px; border: 2px solid #fff; background: #0f172a; }
-    .answer-btn { background: #16a34a; color: #fff; font-weight: bold; margin-top: 12px; cursor: pointer; }
-    .talk-btn { background: #2563eb; color: #fff; font-weight: bold; cursor: pointer; }
-    .talk-btn.listening { background: #f59e0b; color: #0f172a; }
-    .row { display: flex; gap: 6px; margin-top: 8px; }
-    .row input { margin: 0; }
-    .row button { margin: 0; width: auto; background: #0ea5e9; color: #fff; font-weight: bold; padding: 0 14px; }
-    .hangup-btn { background: #475569; color: #fff; margin-top: 10px; cursor: pointer; }
-    .box { display: none; background: #0f172a; border-radius: 10px; padding: 10px; margin-top: 10px; font-size: 13px; text-align: left; }
+    .avatar-ring { width: 110px; height: 110px; margin: 14px auto; border-radius: 50%; background: #334155; border: 3px solid #ef4444; display: flex; align-items: center; justify-content: center; font-size: 62px; box-shadow: 0 0 20px rgba(239,68,68,0.4); }
+    .answer-btn { background: #16a34a; margin-top: 12px; color: #fff; font-weight: bold; cursor: pointer; }
+    .mic-btn { background: #2563eb; margin-top: 10px; color: #fff; font-weight: bold; cursor: pointer; }
+    .hangup-btn { background: #475569; margin-top: 8px; color: #fff; cursor: pointer; }
+    .ask-row { display: flex; gap: 6px; margin-top: 8px; }
+    .ask-row input { margin-top: 0; font-size: 14px; }
+    .ask-row button { margin-top: 0; width: auto; background: #0284c7; color: #fff; padding: 0 12px; cursor: pointer; }
+    .log { margin-top: 10px; padding: 10px; background: #0f172a; border-radius: 8px; font-size: 13px; text-align: left; display: none; }
   </style>
 </head>
 <body>
   <div class="card" id="setup">
-    <h2 style="margin:0">🎅 Chiama Babbo Natale</h2>
+    <h2 style="margin:0 0 8px">🎅 Chiama Babbo Natale</h2>
     <form id="form">
-      <label>Nome del bambino</label><input id="nome" required placeholder="Es. Marco" />
-      <label>Età</label><input id="eta" type="number" min="1" max="15" required placeholder="Es. 6" />
+      <label>Nome del bambino</label>
+      <input id="nome" required placeholder="Es. Marco" />
+      <label>Età</label>
+      <input id="eta" type="number" min="1" max="15" required placeholder="Es. 6" />
       <label>Lingua</label>
       <select id="lingua">
-        <option value="it-IT">Italiano</option><option value="en-US">Inglese</option>
-        <option value="es-ES">Spagnolo</option><option value="fr-FR">Francese</option>
+        <option value="it-IT">Italiano</option>
+        <option value="en-US">Inglese</option>
+        <option value="es-ES">Spagnolo</option>
+        <option value="fr-FR">Francese</option>
       </select>
-      <label>Scegli esperienza</label>
+      <label>Durata della chiamata</label>
       <div class="plan-grid">
-        <div class="plan-option selected" data-type="audio" data-price="4,99 €">📞 Chiamata<span class="plan-price">4,99 €</span></div>
-        <div class="plan-option" data-type="video" data-price="9,99 €">📹 Video<span class="plan-price">9,99 €</span></div>
+        <div class="plan-option selected" data-sec="120" data-price="4,99 €">📞 2 min<span class="plan-price">4,99 €</span></div>
+        <div class="plan-option" data-sec="300" data-price="9,99 €">📞 5 min<span class="plan-price">9,99 €</span></div>
+        <div class="plan-option" data-sec="600" data-price="14,99 €">📞 10 min<span class="plan-price">14,99 €</span></div>
       </div>
       <button type="submit" class="primary-btn" id="sub-btn">Procedi (4,99 €)</button>
     </form>
   </div>
 
   <div class="card call-screen" id="call">
-    <p id="status">Chiamata in arrivo dal Polo Nord...</p>
-    <div id="avatar" style="font-size:60px;margin:10px 0">🎅</div>
-    <div id="vbox" class="video-box">
-      <span class="live-badge">● LIVE POLO NORD</span>
-      <svg class="santa-svg" viewBox="0 0 200 200">
-        <path d="M55 75 Q100 10 155 75 Z" fill="#dc2626"/><circle cx="158" cy="72" r="12" fill="#fff"/>
-        <circle cx="100" cy="105" r="42" fill="#fed7aa"/><rect x="52" y="65" width="96" height="16" rx="8" fill="#fff"/>
-        <circle cx="85" cy="96" r="4" fill="#1e293b"/><circle cx="115" cy="96" r="4" fill="#1e293b"/>
-        <path d="M56 108 Q55 175 100 180 Q145 175 144 108 Q100 125 56 108 Z" fill="#fff"/>
-        <circle cx="100" cy="107" r="7" fill="#fb923c"/><ellipse id="mouth" cx="100" cy="128" rx="10" ry="7" fill="#7f1d1d"/>
-        <path d="M72 117 Q100 112 128 117 Q100 126 72 117 Z" fill="#f1f5f9"/>
-      </svg>
-      <video id="cam" autoplay muted playsinline></video>
-    </div>
-    <h3 style="margin:6px 0">Babbo Natale</h3>
+    <p id="status" style="color:#94a3b8;margin:0">Chiamata in arrivo dal Polo Nord...</p>
+    <div id="audio-timer" style="font-weight:bold;color:#4ade80;margin:6px 0"></div>
+    <div class="avatar-ring">🎅</div>
+    <h3 style="margin:4px 0">Babbo Natale</h3>
+    <p style="font-size:12px;color:#cbd5e1;margin:0 0 8px">Polo Nord • Linea Diretta</p>
+    <audio id="santa-audio" src="babbo.mp3" preload="auto"></audio>
     <button class="answer-btn" id="ans">Rispondi</button>
-    <div id="ask-area" style="display:none;margin-top:10px">
-      <button class="talk-btn" id="mic">🎤 Parla con Babbo Natale</button>
-      <div class="row"><input id="q-in" placeholder="Oppure scrivi domanda..." /><button id="q-send" type="button">Invia</button></div>
+    <div id="ask-area" style="display:none">
+      <button class="mic-btn" id="mic">🎤 Parla con Babbo Natale</button>
+      <div class="ask-row">
+        <input id="txt-q" placeholder="Oppure scrivi una domanda..." />
+        <button type="button" id="send-q">Invia</button>
+      </div>
     </div>
-    <div class="box" id="log"></div>
+    <div class="log" id="log"></div>
     <button class="hangup-btn" id="end">Chiudi</button>
   </div>
 
   <script>
-    let tipo = "audio", dati = null, stream = null, rec = null;
+    let durataScelta = 120, dati = null, rec = null, timerInt = null, secRimasti = 120;
     const $ = id => document.getElementById(id);
 
     document.querySelectorAll(".plan-option").forEach(el => el.onclick = () => {
       document.querySelectorAll(".plan-option").forEach(o => o.classList.remove("selected"));
-      el.classList.add("selected"); tipo = el.dataset.type;
+      el.classList.add("selected");
+      durataScelta = Number(el.dataset.sec);
       $("sub-btn").textContent = `Procedi (${el.dataset.price})`;
     });
 
@@ -94,65 +86,78 @@
       const u = new SpeechSynthesisUtterance(txt);
       const v = speechSynthesis.getVoices().find(x => x.lang.startsWith(dati.lingua.slice(0,2)) && /luca|cosimo|giorgio|diego|male|david|mark|daniel/i.test(x.name));
       if (v) u.voice = v;
-      u.lang = dati.lingua; u.pitch = 0.65; u.rate = 0.88;
-      u.onstart = () => $("vbox").classList.add("santa-speaking");
-      u.onend = u.onerror = () => $("vbox").classList.remove("santa-speaking");
+      u.lang = dati.lingua; u.pitch = 0.92; u.rate = 0.95;
       speechSynthesis.speak(u);
     }
 
+    function aggiornaTimer() {
+      const m = String(Math.floor(secRimasti / 60)).padStart(2, "0");
+      const s = String(secRimasti % 60).padStart(2, "0");
+      $("audio-timer").textContent = `⏱️ Tempo rimasto: ${m}:${s}`;
+      if (secRimasti <= 0) {
+        clearInterval(timerInt);
+        $("santa-audio").pause();
+        parla(`Oh oh oh! Il nostro tempo è finito ${dati.nome}, devo tornare dalle renne! Buon Natale!`);
+        setTimeout(() => $("end").click(), 4500);
+      }
+      secRimasti--;
+    }
+
     function rispondiA(domanda) {
-      if (!domanda.trim()) return;
+      $("santa-audio").pause();
       const q = domanda.toLowerCase();
-      let r = `Oh oh oh! Che bella domanda ${dati.nome}! Qui al Polo Nord io e gli elfi abbiamo visto che sei stato bravissimo!`;
-      if (/regal|gioc|vorrei|porti|bici|lego|bambol/.test(q)) r = `Oh oh oh! Ho sentito bene ${dati.nome}! Gli elfi hanno già scritto tutto nel libro magico del Polo Nord!`;
-      else if (/renn|rudolph|slitta/.test(q)) r = `Rudolph e le renne stanno mangiando carote magiche per volare velocissime la notte di Natale! Oh oh oh!`;
-      else if (/elf|polo|neve/.test(q)) r = `Qui al Polo Nord c'è tanta neve e gli elfi cantano mentre preparano i pacchetti!`;
+      let r = `Oh oh oh! Ottima domanda ${dati.nome}! Gli elfi stanno lavorando sodo al Polo Nord e mi hanno detto che sei stato bravissimo!`;
+      if (/regal|gioc|bici|lego|bambol|ps5|nintendo|treno/.test(q)) r = `Oh oh oh! Ho letto la tua letterina ${dati.nome}! Gli elfi stanno preparando una sorpresa speciale per te!`;
+      else if (/renn|rudolph|slitt/.test(q)) r = `Rudolph e le altre renne stanno mangiando carote magiche per volare veloci la notte di Natale!`;
+      else if (/elf/.test(q)) r = `Gli elfi sono proprio qui accanto a me che impacchettano i regali e ti salutano!`;
       $("log").style.display = "block";
-      $("log").innerHTML = `<b>👧 ${dati.nome}:</b> ${domanda}<br><b>🎅 Babbo Natale:</b> ${r}`;
+      $("log").innerHTML = `<b>🧒 Tu:</b> ${domanda}<br><b>🎅 Babbo Natale:</b> ${r}`;
       parla(r);
     }
 
     $("form").onsubmit = e => {
       e.preventDefault();
-      dati = { nome: $("nome").value.trim(), eta: $("eta").value, lingua: $("lingua").value, tipo };
-      $("avatar").style.display = tipo === "video" ? "none" : "block";
-      $("vbox").style.display = tipo === "video" ? "flex" : "none";
+      dati = { nome: $("nome").value.trim(), eta: $("eta").value, lingua: $("lingua").value };
+      secRimasti = durataScelta;
+      $("audio-timer").textContent = "";
       $("ans").style.display = "block"; $("ask-area").style.display = "none"; $("log").style.display = "none";
       $("setup").style.display = "none"; $("call").style.display = "block";
     };
 
-    $("ans").onclick = async () => {
-      $("ans").style.display = "none"; $("ask-area").style.display = "block"; $("status").textContent = "In chiamata...";
-      if (dati.tipo === "video" && navigator.mediaDevices) {
-        try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } }); $("cam").srcObject = stream; } catch {}
-      }
-      const saluti = {
-        "it-IT": `Oh oh oh! Buon Natale ${dati.nome}! So che hai ${dati.eta} anni! Cosa vorresti chiedermi?`,
-        "en-US": `Ho ho ho! Merry Christmas ${dati.nome}! I know you are ${dati.eta} years old! What would you like to ask?`,
-        "es-ES": `¡Jo jo jo! ¡Feliz Navidad ${dati.nome}! ¡Sé que tienes ${dati.eta} años! ¿Qué quieres preguntarme?`,
-        "fr-FR": `Ho ho ho ! Joyeux Noël ${dati.nome} ! Je sais que tu as ${dati.eta} ans ! Que veux-tu me demander ?`
-      };
-      const msg = saluti[dati.lingua];
-      $("log").style.display = "block"; $("log").innerHTML = `<b>🎅 Babbo Natale:</b> ${msg}`;
-      parla(msg);
+    $("ans").onclick = () => {
+      $("ans").style.display = "none"; $("ask-area").style.display = "block"; $("status").textContent = "Chiamata in corso...";
+      aggiornaTimer();
+      timerInt = setInterval(aggiornaTimer, 1000);
+      const audio = $("santa-audio");
+      audio.play().catch(() => {
+        const saluti = {
+          "it-IT": `Oh oh oh! Buon Natale ${dati.nome}! So che hai ${dati.eta} anni! Cosa vorresti chiedermi?`,
+          "en-US": `Ho ho ho! Merry Christmas ${dati.nome}! I know you are ${dati.eta} years old! What would you like to ask?`,
+          "es-ES": `¡Jo jo jo! ¡Feliz Navidad ${dati.nome}! ¡Sé que tienes ${dati.eta} años! ¿Qué quieres preguntarme?`,
+          "fr-FR": `Ho ho ho ! Joyeux Noël ${dati.nome} ! Je sais que tu as ${dati.eta} ans ! Que veux-tu me demander ?`
+        };
+        const msg = saluti[dati.lingua];
+        $("log").style.display = "block"; $("log").innerHTML = `<b>🎅 Babbo Natale:</b> ${msg}`;
+        parla(msg);
+      });
     };
 
+    $("send-q").onclick = () => { if ($("txt-q").value.trim()) { rispondiA($("txt-q").value.trim()); $("txt-q").value = ""; } };
     $("mic").onclick = () => {
-      speechSynthesis.cancel(); $("vbox").classList.remove("santa-speaking");
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) { $("log").style.display = "block"; $("log").innerHTML = "<i>Usa la casella qui sotto per scrivere la domanda!</i>"; return; }
+      if (!SR) return ($("txt-q").focus());
+      speechSynthesis.cancel(); $("santa-audio").pause();
       rec = new SR(); rec.lang = dati.lingua;
-      $("mic").classList.add("listening"); $("mic").textContent = "👂 Parla ora...";
-      rec.onresult = e => rispondiA(e.results[0][0].transcript);
-      rec.onend = () => { $("mic").classList.remove("listening"); $("mic").textContent = "🎤 Parla con Babbo Natale"; };
+      $("mic").textContent = "🔴 Ti ascolto...";
+      rec.onresult = e => { $("mic").textContent = "🎤 Parla con Babbo Natale"; rispondiA(e.results[0][0].transcript); };
+      rec.onerror = rec.onend = () => { $("mic").textContent = "🎤 Parla con Babbo Natale"; };
       rec.start();
     };
 
-    $("q-send").onclick = () => { rispondiA($("q-in").value); $("q-in").value = ""; };
     $("end").onclick = () => {
-      speechSynthesis.cancel(); $("vbox").classList.remove("santa-speaking");
+      clearInterval(timerInt); speechSynthesis.cancel();
+      $("santa-audio").pause(); $("santa-audio").currentTime = 0;
       if (rec) rec.stop();
-      if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
       $("call").style.display = "none"; $("setup").style.display = "block";
     };
   </script>

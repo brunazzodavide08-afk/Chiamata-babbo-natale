@@ -127,11 +127,39 @@
       margin-top: 16px;
       cursor: pointer;
     }
+    .talk-btn {
+      display: none;
+      background: #2563eb;
+      color: #fff;
+      font-weight: bold;
+      margin-top: 12px;
+      cursor: pointer;
+    }
+    .talk-btn.listening {
+      background: #f59e0b;
+      color: #0f172a;
+    }
     .hangup-btn {
       background: #475569;
       color: #fff;
       margin-top: 10px;
       cursor: pointer;
+    }
+    .transcript-box {
+      display: none;
+      background: #0f172a;
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: left;
+      color: #e2e8f0;
+      min-height: 44px;
+    }
+    .voice-note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-top: 12px;
     }
   </style>
 </head>
@@ -186,10 +214,16 @@
 
     <h3>Babbo Natale</h3>
     <button class="answer-btn" id="answer-btn">Rispondi</button>
+    <button class="talk-btn" id="talk-btn">🎤 Tocca per parlare con Babbo Natale</button>
+    <div class="transcript-box" id="transcript-box"></div>
     <button class="hangup-btn" id="hangup-btn">Chiudi</button>
+    <p class="voice-note" id="voice-debug"></p>
   </div>
 
   <script>
+    // INSERISCI QUI L'URL DEL TUO SERVER / CLOUDFLARE WORKER AI QUANDO LO CREERAI
+    const AI_ENDPOINT_URL = ""; 
+
     const setupScreen = document.getElementById("setup-screen");
     const callScreen = document.getElementById("call-screen");
     const form = document.getElementById("santa-form");
@@ -198,12 +232,110 @@
     const videoBox = document.getElementById("video-box");
     const audioAvatar = document.getElementById("audio-avatar");
     const selfCamera = document.getElementById("self-camera");
+    const answerBtn = document.getElementById("answer-btn");
+    const talkBtn = document.getElementById("talk-btn");
+    const transcriptBox = document.getElementById("transcript-box");
+    const voiceDebug = document.getElementById("voice-debug");
 
     let tipoScelto = "audio";
     let datiBambino = null;
     let cameraStream = null;
+    let vociDisponibili = [];
+    let riconoscimento = null;
 
-    // Gestione selezione pacchetto
+    function caricaVoci() {
+      vociDisponibili = window.speechSynthesis.getVoices();
+    }
+    caricaVoci();
+    if (window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = caricaVoci;
+    }
+
+    function trovaVoceBabboNatale(lingua) {
+      const vociLingua = vociDisponibili.filter(v => v.lang.toLowerCase().startsWith(lingua.slice(0, 2).toLowerCase()));
+      if (vociLingua.length === 0) return null;
+
+      const nomiMaschili = ["luca", "cosimo", "giorgio", "diego", "male", "david", "mark", "daniel", "jorge", "pablo", "thomas", "henri"];
+      const voceMaschile = vociLingua.find(v =>
+        nomiMaschili.some(nome => v.name.toLowerCase().includes(nome))
+      );
+      return voceMaschile || vociLingua[0];
+    }
+
+    function parlaBabboNatale(testo, alTermine) {
+      window.speechSynthesis.cancel();
+      const voce = new SpeechSynthesisUtterance(testo);
+      const voceSelezionata = trovaVoceBabboNatale(datiBambino.lingua);
+      
+      if (voceSelezionata) {
+        voce.voice = voceSelezionata;
+        voiceDebug.textContent = `Voce attiva: ${voceSelezionata.name}`;
+      }
+      
+      voce.lang = datiBambino.lingua;
+      voce.pitch = 0.65;
+      voce.rate = 0.88;
+      if (alTermine) voce.onend = alTermine;
+      window.speechSynthesis.speak(voce);
+    }
+
+    function suonaCampanellini() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const note = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
+        const tempi = [0, 0.22, 0.44, 0.8, 1.02, 1.24, 1.6, 1.82, 2.04, 2.26, 2.48];
+        
+        note.forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + tempi[i]);
+          gain.gain.setValueAtTime(0.08, ctx.currentTime + tempi[i]);
+          gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + tempi[i] + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + tempi[i]);
+          osc.stop(ctx.currentTime + tempi[i] + 0.26);
+        });
+      } catch (e) {}
+    }
+
+    // Risposta AI (collega un endpoint reale o usa risposte magiche di riserva)
+    async function ottieniRispostaBabboNatale(domandaBambino) {
+      if (AI_ENDPOINT_URL) {
+        try {
+          const res = await fetch(AI_ENDPOINT_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              nome: datiBambino.nome,
+              eta: datiBambino.eta,
+              lingua: datiBambino.lingua,
+              messaggio: domandaBambino
+            })
+          });
+          const data = await res.json();
+          if (data.risposta) return data.risposta;
+        } catch (err) {
+          console.error("Errore connessione AI:", err);
+        }
+      }
+
+      // Risposte intelligenti locali di fallback (finché non colleghi l'API AI)
+      const q = domandaBambino.toLowerCase();
+      if (q.includes("regal") || q.includes("gioc") || q.includes("vorrei")) {
+        return `Oh oh oh! Ho sentito bene ${datiBambino.nome}! Gli elfi hanno già preso nota nel grande libro magico del Polo Nord. Continua a fare il bravo!`;
+      }
+      if (q.includes("renn") || q.includes("rudolph")) {
+        return `Rudolph e le altre renne stanno proprio mangiando le carote magiche per prepararsi al viaggio! Oh oh oh!`;
+      }
+      if (q.includes("elf")) {
+        return `Gli elfi stanno lavorando senza sosta nel laboratorio dei giocattoli, ma ti mandano un grande saluto!`;
+      }
+      return `Oh oh oh! Che bella domanda ${datiBambino.nome}! Qui al Polo Nord nevica forte, ma io e gli elfi stiamo preparando tutto per te!`;
+    }
+
     planOptions.forEach(option => {
       option.addEventListener("click", () => {
         planOptions.forEach(o => o.classList.remove("selected"));
@@ -213,11 +345,11 @@
       });
     });
 
-    const frasi = {
-      "it-IT": (n, e) => `Oh oh oh! Ciao ${n}! So che hai ${e} anni. Buon Natale dal Polo Nord!`,
-      "en-US": (n, e) => `Ho ho ho! Hello ${n}! I know you are ${e} years old. Merry Christmas from the North Pole!`,
-      "es-ES": (n, e) => `¡Jo jo jo! ¡Hola ${n}! Sé que tienes ${e} años. ¡Feliz Navidad desde el Polo Norte!`,
-      "fr-FR": (n, e) => `Ho ho ho ! Bonjour ${n} ! Je sais que tu as ${e} ans. Joyeux Noël du Pôle Nord !`
+    const frasiIniziali = {
+      "it-IT": (n, e) => `Oh! Oh! Oh! Buon Natale ${n}! Qui è Babbo Natale dal Polo Nord! So che hai ${e} anni. Raccontami, cosa vorresti chiedermi?`,
+      "en-US": (n, e) => `Ho! Ho! Ho! Merry Christmas ${n}! This is Santa Claus from the North Pole! I know you are ${e} years old. Tell me, what would you like to ask me?`,
+      "es-ES": (n, e) => `¡Jo! ¡Jo! ¡Jo! ¡Feliz Navidad ${n}! ¡Te llama Papá Noel desde el Polo Norte! Sé que tienes ${e} años. Dime, ¿qué quieres preguntarme?`,
+      "fr-FR": (n, e) => `Ho ! Ho ! Ho ! Joyeux Noël ${n} ! C'est le Père Noël du Pôle Nord ! Je sais que tu as ${e} ans. Dis-moi, que veux-tu me demander ?`
     };
 
     form.addEventListener("submit", (e) => {
@@ -229,7 +361,6 @@
         tipo: tipoScelto
       };
 
-      // Imposta grafica in base alla scelta
       if (datiBambino.tipo === "video") {
         document.getElementById("call-status").textContent = "Videochiamata in arrivo dal Polo Nord...";
         audioAvatar.style.display = "none";
@@ -240,35 +371,82 @@
         videoBox.style.display = "none";
       }
 
+      answerBtn.style.display = "block";
+      talkBtn.style.display = "none";
+      transcriptBox.style.display = "none";
+      transcriptBox.innerHTML = "";
+
       setupScreen.style.display = "none";
       callScreen.style.display = "block";
     });
 
-    document.getElementById("answer-btn").addEventListener("click", async () => {
+    answerBtn.addEventListener("click", async () => {
       if (!datiBambino) return;
 
-      // Se è videochiamata, attiva la fotocamera frontale del telefono
+      answerBtn.style.display = "none";
+      document.getElementById("call-status").textContent = "In chiamata con Babbo Natale...";
+
       if (datiBambino.tipo === "video" && navigator.mediaDevices) {
         try {
           cameraStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false });
           selfCamera.srcObject = cameraStream;
         } catch (err) {
-          console.log("Fotocamera non disponibile o permesso negato.");
+          console.log("Fotocamera non disponibile.");
         }
       }
 
-      // Avvia la voce di Babbo Natale
-      window.speechSynthesis.cancel();
-      const testo = frasi[datiBambino.lingua](datiBambino.nome, datiBambino.eta);
-      const voce = new SpeechSynthesisUtterance(testo);
-      voce.lang = datiBambino.lingua;
-      voce.rate = 0.92;
-      voce.pitch = 0.8;
-      window.speechSynthesis.speak(voce);
+      suonaCampanellini();
+
+      const testo = frasiIniziali[datiBambino.lingua](datiBambino.nome, datiBambino.eta);
+      setTimeout(() => {
+        parlaBabboNatale(testo, () => {
+          talkBtn.style.display = "block";
+          transcriptBox.style.display = "block";
+          transcriptBox.innerHTML = `<strong>🎅 Babbo Natale:</strong> ${testo}`;
+        });
+      }, 600);
+    });
+
+    // Gestione microfono per ascoltare le domande del bambino
+    talkBtn.addEventListener("click", () => {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        transcriptBox.style.display = "block";
+        transcriptBox.innerHTML = "<em>Il browser di questo dispositivo non supporta il microfono vocale. Prova con Chrome o Safari aggiornato!</em>";
+        return;
+      }
+
+      riconoscimento = new SpeechRecognition();
+      riconoscimento.lang = datiBambino.lingua;
+      riconoscimento.interimResults = false;
+
+      talkBtn.classList.add("listening");
+      talkBtn.textContent = "👂 Babbo Natale ti sta ascoltando...";
+
+      riconoscimento.onresult = async (event) => {
+        const fraseBambino = event.results[0][0].transcript;
+        transcriptBox.innerHTML = `<strong>👧 ${datiBambino.nome}:</strong> "${fraseBambino}"<br><em>Babbo Natale sta pensando...</em>`;
+        
+        const risposta = await ottieniRispostaBabboNatale(fraseBambino);
+        transcriptBox.innerHTML = `<strong>👧 ${datiBambino.nome}:</strong> "${fraseBambino}"<br><strong>🎅 Babbo Natale:</strong> ${risposta}`;
+        parlaBabboNatale(risposta);
+      };
+
+      riconoscimento.onerror = () => {
+        transcriptBox.innerHTML = `<em>Non ho sentito bene, riprova a toccare il pulsante blu!</em>`;
+      };
+
+      riconoscimento.onend = () => {
+        talkBtn.classList.remove("listening");
+        talkBtn.textContent = "🎤 Tocca per parlare con Babbo Natale";
+      };
+
+      riconoscimento.start();
     });
 
     document.getElementById("hangup-btn").addEventListener("click", () => {
       window.speechSynthesis.cancel();
+      if (riconoscimento) riconoscimento.stop();
       if (cameraStream) {
         cameraStream.getTracks().forEach(track => track.stop());
         cameraStream = null;

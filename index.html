@@ -106,10 +106,54 @@
     function rispondiA(domanda) {
       $("santa-audio").pause();
       const q = domanda.toLowerCase();
-      let r = `Oh oh oh! Ottima domanda ${dati.nome}! Gli elfi stanno lavorando sodo al Polo Nord e mi hanno detto che sei stato bravissimo!`;
-      if (/regal|gioc|bici|lego|bambol|ps5|nintendo|treno/.test(q)) r = `Oh oh oh! Ho letto la tua letterina ${dati.nome}! Gli elfi stanno preparando una sorpresa speciale per te!`;
-      else if (/renn|rudolph|slitt/.test(q)) r = `Rudolph e le altre renne stanno mangiando carote magiche per volare veloci la notte di Natale!`;
-      else if (/elf/.test(q)) r = `Gli elfi sono proprio qui accanto a me che impacchettano i regali e ti salutano!`;
+      const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+      let r;
+      if (/regal|gioc|bici|lego|bambol|ps5|nintendo|treno|letterin/.test(q)) {
+        r = pick([
+          `Oh oh oh! Ho letto la tua letterina ${dati.nome}! Gli elfi stanno preparando una sorpresa speciale per te!`,
+          `Che bel desiderio ${dati.nome}! L'ho segnato vicino al mio sacco magico qui al Polo Nord!`,
+          `Oh oh oh! Non posso svelarti tutto o non sarebbe più una sorpresa, ma i miei elfi ci stanno lavorando!`
+        ]);
+      } else if (/renn|rudolph|slitt|volar/.test(q)) {
+        r = pick([
+          `Rudolph e le altre renne stanno mangiando carote magiche per volare veloci la notte di Natale!`,
+          `La slitta brilla di polvere di stelle e le renne scalpitano già per il grande viaggio!`,
+          `Il naso rosso di Rudolph illumina la nebbia del Polo Nord anche oggi!`
+        ]);
+      } else if (/elf/.test(q)) {
+        r = pick([
+          `Gli elfi sono proprio qui accanto a me che impacchettano i regali e ti salutano!`,
+          `Gli elfi cantano canzoni di Natale mentre lucidano i giocattoli nella fabbrica!`,
+          `Uno degli elfi mi ha appena detto che hai fatto grandi progressi quest'anno ${dati.nome}!`
+        ]);
+      } else if (/anni|vecchi|eta|età|quanti/.test(q)) {
+        r = pick([
+          `Oh oh oh! Ho tantissimi anni, più di quanti sappia contare persino la Signora Natale!`,
+          `Sono così antico che ho visto nascere la prima stella di Natale! Ma con voi mi sento sempre giovane!`,
+          `La mia barba bianca è lunga per tutti gli inverni passati al Polo Nord, ma ho ancora tanta energia!`
+        ]);
+      } else if (/dove|vivi|abit|polo nord|casa/.test(q)) {
+        r = pick([
+          `Vivo proprio nel cuore del Polo Nord, in una casetta piena di luci calde e cioccolata!`,
+          `La mia casa è circondata da neve soffice e aurore boreali colorate qui al Polo Nord!`
+        ]);
+      } else if (/mangi|biscott|latte|cibo|colore/.test(q)) {
+        r = pick([
+          `Il mio spuntino preferito è latte fresco e biscotti, magari con qualche goccia di cioccolato!`,
+          `Il mio colore preferito? Ovviamente il rosso brillante del mio vestito e l'oro delle luci di Natale!`
+        ]);
+      } else if (/tempo|fredd|neve|meteo/.test(q)) {
+        r = pick([
+          `Qui al Polo Nord fa freschissimo e sta scendendo una neve morbidissima!`,
+          `C'è un po' di brezza gelida tra gli abeti innevati, ma qui dentro si sta benissimo!`
+        ]);
+      } else {
+        r = pick([
+          `Oh oh oh! Ottima domanda ${dati.nome}! Qui al Polo Nord è tutto un fermento per Natale!`,
+          `Che domanda curiosa ${dati.nome}! Sai che mentre parliamo gli elfi stanno preparando la cioccolata calda?`,
+          `Oh oh oh! Mi piace chiacchierare con te ${dati.nome}! Hai altre domande per Babbo Natale?`
+        ]);
+      }
       $("log").style.display = "block";
       $("log").innerHTML = `<b>🧒 Tu:</b> ${domanda}<br><b>🎅 Babbo Natale:</b> ${r}`;
       parla(r);
